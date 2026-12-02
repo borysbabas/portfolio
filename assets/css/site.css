@@ -266,6 +266,29 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 }
 .contact h2 .lt { display: inline-block; text-align: center; white-space: nowrap; }
 .contact h2 .lti { display: inline-block; }
+.contact-form { margin-top: 3rem; max-width: 56rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem clamp(1.5rem, 4vw, 3rem); }
+.contact-form .field { display: grid; gap: 0.35rem; }
+.contact-form .wide, .contact-form .form-foot { grid-column: 1 / -1; }
+.contact-form label { font-size: 0.8125rem; color: var(--muted); }
+/* 1.125rem keeps phones from zooming in on focus; the thicker line is the focus indicator */
+.contact-form input, .contact-form textarea {
+  width: 100%; padding: 0.5rem 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+  background: none; color: var(--ink); font: inherit; font-size: 1.125rem; transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+.contact-form textarea { min-height: 8rem; resize: vertical; }
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-bottom-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
+.contact-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-foot { display: flex; align-items: center; gap: 1rem 1.5rem; flex-wrap: wrap; }
+.send {
+  min-height: 48px; padding: 0 1.5rem; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper);
+  font: 550 1rem var(--body); cursor: pointer; transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease-out);
+}
+.send:active { transform: scale(0.97); }
+.send:disabled { opacity: 0.6; cursor: progress; }
+@media (hover: hover) and (pointer: fine) {
+  .send:hover:not(:disabled) { background: var(--red); color: #111111; }
+}
+.form-status { margin: 0; color: var(--muted); max-width: 48ch; }
 .reach { margin-top: 3rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .email-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
 .email { font-family: var(--mono); font-size: clamp(1.05rem, 2vw, 1.4rem); color: var(--ink); letter-spacing: 0; }
@@ -307,7 +330,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 @media (max-width: 760px) {
   .card { grid-template-columns: minmax(0, 1fr); min-height: auto; }
   .media { min-height: 200px; order: -1; }
-  .about, .history, .interests li { grid-template-columns: minmax(0, 1fr); }
+  .about, .history, .interests li, .contact-form { grid-template-columns: minmax(0, 1fr); }
   .interests li { gap: 0.15rem; }
   .nav ul a { padding: 0 0.5rem; }
 }

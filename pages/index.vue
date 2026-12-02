@@ -9,7 +9,7 @@
     <SiteNav />
 
     <main id="top">
-      <section aria-label="Introduction" class="hero wrap">
+      <section :aria-label="t.heroLabel" class="hero wrap">
         <p class="mono">{{ t.heroTag }}</p>
         <h1 ref="nameEl" aria-label="Borys Babas" class="name">
           <span v-for="(line, li) in nameLines" :key="li" :class="`line l${li + 1}`" aria-hidden="true">
@@ -24,7 +24,7 @@
         </div>
       </section>
 
-      <section aria-label="Statement" class="statement wrap">
+      <section :aria-label="t.statementLabel" class="statement wrap">
         <p ref="bigEl" class="big">
           <span class="sr-only">{{ statement }}</span>
           <template v-for="(w, i) in statementWords" :key="i"><span :style="{ '--wi': i }" aria-hidden="true" class="w"><em v-if="w.em">{{ w.em }}</em>{{ w.t }}</span>{{ i < statementWords.length - 1 ? " " : "" }}</template>
@@ -38,7 +38,7 @@
             <button
               v-for="v in views"
               :key="v"
-              :aria-pressed="String(view === v)"
+              :aria-pressed="view === v"
               type="button"
               @click="setView(v)"
             >
@@ -153,6 +153,32 @@
         <h2 id="contact-h" ref="contactEl" :aria-label="contactLine">
           <template v-for="(c, i) in contactLine" :key="i"><template v-if="c === ' '">{{ " " }}</template><span v-else aria-hidden="true" class="lt"><span class="lti">{{ c }}</span></span></template>
         </h2>
+        <form class="contact-form" @submit.prevent="sendMessage">
+          <div class="field" data-reveal>
+            <label class="mono" for="cf-name">{{ t.contact.form.name }}</label>
+            <input id="cf-name" v-model="form.name" autocomplete="name" maxlength="200" name="name" required type="text" />
+          </div>
+          <div class="field" data-reveal style="--d: 1">
+            <label class="mono" for="cf-email">{{ t.contact.form.email }}</label>
+            <input id="cf-email" v-model="form.email" autocomplete="email" maxlength="320" name="email" required type="email" />
+          </div>
+          <div class="field wide" data-reveal style="--d: 2">
+            <label class="mono" for="cf-message">{{ t.contact.form.message }}</label>
+            <textarea id="cf-message" v-model="form.message" maxlength="5000" name="message" required rows="5"></textarea>
+          </div>
+          <!-- Off screen and out of reach for people; a bot that fills it in gives itself away -->
+          <div aria-hidden="true" class="hp">
+            <input v-model="form.website" autocomplete="off" name="website" tabindex="-1" type="text" />
+          </div>
+          <div class="form-foot" data-reveal style="--d: 3">
+            <button :disabled="formState === 'sending'" class="send" type="submit">
+              {{ formState === "sending" ? t.contact.form.sending : t.contact.form.send }}
+            </button>
+            <p aria-live="polite" class="form-status" role="status">
+              {{ formState === "sent" ? t.contact.form.sent : formState === "failed" ? t.contact.form.failed : "" }}
+            </p>
+          </div>
+        </form>
         <div class="reach">
           <div ref="emailRow" class="email-row" data-reveal>
             <button aria-describedby="copy-label" class="email-copy" type="button" @click="copyEmail">
@@ -201,7 +227,7 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from "vue";
 import { SpeedInsights } from "@vercel/speed-insights/vue";
 import type { PublicRepo } from "~/server/api/github/repos.get";
 
@@ -224,6 +250,10 @@ const { data: repos } = await useFetch<PublicRepo[]>("/api/github/repos", {
   default: () => [],
 });
 
+// The site's text in the URL's language; content/site.ts holds all three
+const text = useText();
+const t = computed(() => text.value.home);
+
 // The profile README, and this site itself
 const HIDDEN_REPOS = new Set(["borysbabas", "portfolio"]);
 const LABEL_TOPICS = new Set(["school-project", "client-website"]);
@@ -245,8 +275,8 @@ const projects = computed(() =>
         | "School"
         | "Client"
         | "Personal",
-      text: cleanDescription(r.description),
-      tags: r.topics.filter((t) => !LABEL_TOPICS.has(t)).slice(0, 4),
+      text: t.value.work.descriptions[r.name] ?? cleanDescription(r.description),
+      tags: r.topics.filter((topic) => !LABEL_TOPICS.has(topic)).slice(0, 4).map((topic) => t.value.work.topics[topic] ?? topic),
       image: r.thumbnail,
       site: r.homepage || "",
       repo: r.html_url,
@@ -260,9 +290,6 @@ const projects = computed(() =>
 let n = 0;
 const nameLines = ["Borys", "Babas"].map((word) => Array.from(word, (c) => ({ c, i: n++ })));
 
-// The site's text in the URL's language; content/site.ts holds all three
-const text = useText();
-const t = computed(() => text.value.home);
 const localePath = useLocalePath();
 
 const heroLine = computed(() => t.value.heroLine);
@@ -358,6 +385,19 @@ const copyEmail = () => {
     navigator.clipboard.writeText(EMAIL).then(done, fail);
   } catch {
     fail();
+  }
+};
+
+const form = reactive({ name: "", email: "", message: "", website: "" });
+const formState = ref<"idle" | "sending" | "sent" | "failed">("idle");
+const sendMessage = async () => {
+  formState.value = "sending";
+  try {
+    await $fetch("/api/contact", { method: "POST", body: form });
+    Object.assign(form, { name: "", email: "", message: "" });
+    formState.value = "sent";
+  } catch {
+    formState.value = "failed";
   }
 };
 
