@@ -10,7 +10,8 @@ interface HistoryEntry {
 
 const en = {
     meta: {
-        description: "Borys Babas, junior AI developer in Amsterdam: projects, experience and contact.",
+        title: "Borys Babas · Junior AI Developer in Amsterdam",
+        description: "Borys Babas is a junior AI developer in Amsterdam building websites, web apps and AI features. See his projects, experience and how to get in touch.",
     },
     nav: {
         label: "Main",
@@ -24,9 +25,11 @@ const en = {
     footer: { privacy: "Privacy", terms: "Terms" },
     home: {
         heroTag: "Junior AI Developer · Amsterdam",
+        heroLabel: "Introduction",
         heroLine: "I build websites, web apps and AI features.",
         statement:
             "By day I work on Kieskeurig.nl at Reshift. The rest of the time I study Software Engineering at the HvA and work on side projects, mostly for the web.",
+        statementLabel: "Statement",
         work: {
             title: "Selected work",
             showAs: "Show projects as",
@@ -36,6 +39,10 @@ const en = {
             emptyAfter: ".",
             dest: { site: "Live site", demo: "Demo", github: "GitHub" },
             kinds: { School: "School", Client: "Client", Personal: "Personal" },
+            // Project texts and tags come from GitHub in English. Dutch and Polish translate them here,
+            // by repo name and by topic; anything missing shows GitHub's English.
+            descriptions: {} as Record<string, string>,
+            topics: {} as Record<string, string>,
         },
         stackTitle: "What I work with",
         stack: [
@@ -125,6 +132,15 @@ const en = {
             copyLabel: "Copies the email address",
             copyDone: "Email address copied",
             cv: "Download CV",
+            form: {
+                name: "Name",
+                email: "Email",
+                message: "Message",
+                send: "Send message",
+                sending: "Sending…",
+                sent: "Thanks, your message is on its way. I'll get back to you soon.",
+                failed: "That didn't send. Try again, or email me at info@borysbabas.dev.",
+            },
         },
     },
     stash: {
@@ -201,7 +217,8 @@ export type SiteText = typeof en;
 
 const nl: SiteText = {
     meta: {
-        description: "Borys Babas, junior AI-ontwikkelaar in Amsterdam: projecten, ervaring en contact.",
+        title: "Borys Babas · Junior AI-ontwikkelaar in Amsterdam",
+        description: "Borys Babas is junior AI-ontwikkelaar in Amsterdam en bouwt websites, webapps en AI-functies. Bekijk zijn projecten, ervaring en hoe je contact opneemt.",
     },
     nav: {
         label: "Hoofdmenu",
@@ -215,9 +232,11 @@ const nl: SiteText = {
     footer: { privacy: "Privacy", terms: "Voorwaarden" },
     home: {
         heroTag: "Junior AI Developer · Amsterdam",
+        heroLabel: "Introductie",
         heroLine: "Ik bouw websites, webapps en AI-functies.",
         statement:
             "Overdag werk ik bij Reshift aan Kieskeurig.nl. De rest van de tijd studeer ik Software Engineering aan de HvA en werk ik aan eigen projecten, vooral voor het web.",
+        statementLabel: "In het kort",
         work: {
             title: "Geselecteerd werk",
             showAs: "Toon projecten als",
@@ -227,6 +246,31 @@ const nl: SiteText = {
             emptyAfter: ".",
             dest: { site: "Live website", demo: "Demo", github: "GitHub" },
             kinds: { School: "School", Client: "Klant", Personal: "Eigen project" },
+            descriptions: {
+                Syntax: "Een vraag-en-antwoordplatform in de stijl van Stack Overflow voor HBO-ICT-studenten.",
+                DP: "Een webshop voor de tekstadventures van LucaStars en hun merchandise.",
+                "tv-launcher": "Een rustige screensaver en startscherm voor een Sony Bravia Android-tv, met Vercel-functies voor agenda, reisinformatie, weer en pakketjes.",
+                ROTK: "Een tekstadventure met een interactieve webinterface.",
+                Dokkie: "Een app in de stijl van Tikkie om groepsuitgaven te verdelen. Mijn eerste project aan de HvA.",
+                "home-dashboard": "Een dashboard in Vue en Express voor weer, media, downloads en de status van de NAS, dat in Docker op een Asustor NAS draait.",
+                "dark-tech-project": "Een provocatype: een handschoen die je wijsvinger voor je buigt. Dark Tech, semester 1 2026.",
+                "de-kamer": "Een door de EU gefinancierde site die Nederlandse verkiezingsuitslagen uitlegt met interactieve infographics en een forum.",
+                ParallaxAI: "Een AI-fotohokje dat laat zien hoe AI bevooroordeelde aannames doet op basis van een gezicht. Frontend in Vue, backend in FastAPI.",
+                "de-elektraman": "Website voor De Elektraman, een elektrotechnisch installatiebedrijf. Nuxt 4, Tailwind CSS 4 en Supabase.",
+                sweetspot: "Sweetspot is een tool voor audiofielen om speakers goed neer te zetten en de ruimte te optimaliseren, gebouwd met Flutter.",
+                "flex-contractor": "Tweetalige marketingsite voor Flexcontractor B.V., een renovatiebedrijf in Amsterdam. Nuxt 4, Tailwind en GSAP.",
+                "pinterest-downloader": "Een Playwright-script dat een Pinterest-bord downloadt en de afbeeldingen naar iCloud Foto's uploadt.",
+            },
+            topics: {
+                "q-and-a": "vraag-en-antwoord",
+                "text-adventure": "tekstadventure",
+                payments: "betalingen",
+                "speculative-design": "speculatief-ontwerp",
+                elections: "verkiezingen",
+                "ai-ethics": "ai-ethiek",
+                acoustics: "akoestiek",
+                "smart-home": "slim-huis",
+            },
         },
         stackTitle: "Waar ik mee werk",
         stack: [
@@ -316,6 +360,15 @@ const nl: SiteText = {
             copyLabel: "Kopieert het e-mailadres",
             copyDone: "E-mailadres gekopieerd",
             cv: "Download cv",
+            form: {
+                name: "Naam",
+                email: "E-mail",
+                message: "Bericht",
+                send: "Verstuur bericht",
+                sending: "Versturen…",
+                sent: "Bedankt, je bericht is onderweg. Ik laat snel van me horen.",
+                failed: "Versturen is niet gelukt. Probeer het opnieuw, of mail me op info@borysbabas.dev.",
+            },
         },
     },
     stash: {
@@ -390,7 +443,8 @@ const nl: SiteText = {
 
 const pl: SiteText = {
     meta: {
-        description: "Borys Babas, junior AI developer w Amsterdamie: projekty, doświadczenie i kontakt.",
+        title: "Borys Babas · Junior AI Developer w Amsterdamie",
+        description: "Borys Babas, junior AI developer w Amsterdamie, tworzy strony internetowe, aplikacje webowe i funkcje AI. Zobacz jego projekty, doświadczenie i kontakt.",
     },
     nav: {
         label: "Menu główne",
@@ -404,9 +458,11 @@ const pl: SiteText = {
     footer: { privacy: "Prywatność", terms: "Regulamin" },
     home: {
         heroTag: "Junior AI Developer · Amsterdam",
+        heroLabel: "Wprowadzenie",
         heroLine: "Tworzę strony internetowe, aplikacje webowe i funkcje AI.",
         statement:
             "W ciągu dnia pracuję w Reshift nad Kieskeurig.nl. Resztę czasu studiuję Software Engineering na HvA i robię własne projekty, głównie webowe.",
+        statementLabel: "W skrócie",
         work: {
             title: "Wybrane projekty",
             showAs: "Pokaż projekty jako",
@@ -416,6 +472,35 @@ const pl: SiteText = {
             emptyAfter: ".",
             dest: { site: "Strona na żywo", demo: "Demo", github: "GitHub" },
             kinds: { School: "Studia", Client: "Klient", Personal: "Własny" },
+            descriptions: {
+                Syntax: "Platforma pytań i odpowiedzi w stylu Stack Overflow dla studentów HBO-ICT.",
+                DP: "Sklep internetowy z grami tekstowymi LucaStars i gadżetami do nich.",
+                "tv-launcher": "Spokojny wygaszacz i ekran główny dla telewizora Sony Bravia z Android TV, z funkcjami na Vercelu do kalendarza, dojazdów, pogody i przesyłek.",
+                ROTK: "Gra tekstowa z interaktywnym interfejsem w przeglądarce.",
+                Dokkie: "Aplikacja w stylu Tikkie do dzielenia wspólnych wydatków. Mój pierwszy projekt na HvA.",
+                "home-dashboard": "Dashboard w Vue i Express z pogodą, multimediami, pobieraniem i stanem NAS-a, działający w Dockerze na NAS-ie Asustor.",
+                "dark-tech-project": "Provocatype: rękawica, która zgina za Ciebie palec wskazujący. Dark Tech, semestr 1 2026.",
+                "de-kamer": "Finansowana przez UE strona, która wyjaśnia wyniki wyborów w Holandii za pomocą interaktywnych infografik i forum.",
+                ParallaxAI: "Fotobudka AI, która pokazuje, jak AI wyciąga stronnicze wnioski z samej twarzy. Frontend w Vue, backend w FastAPI.",
+                "de-elektraman": "Strona firmy elektroinstalacyjnej De Elektraman. Nuxt 4, Tailwind CSS 4 i Supabase.",
+                sweetspot: "Sweetspot to narzędzie dla audiofilów do ustawiania głośników i dopasowania akustyki pomieszczenia, zrobione we Flutterze.",
+                "flex-contractor": "Dwujęzyczna strona marketingowa Flexcontractor B.V., firmy remontowej z Amsterdamu. Nuxt 4, Tailwind i GSAP.",
+                "pinterest-downloader": "Skrypt w Playwright, który pobiera tablicę z Pinteresta i przesyła zdjęcia do Zdjęć iCloud.",
+            },
+            topics: {
+                "q-and-a": "pytania-i-odpowiedzi",
+                screensaver: "wygaszacz-ekranu",
+                "smart-home": "inteligentny-dom",
+                game: "gra",
+                "text-adventure": "gra-tekstowa",
+                payments: "płatności",
+                "speculative-design": "projektowanie-spekulatywne",
+                datasets: "zbiory-danych",
+                elections: "wybory",
+                "ai-ethics": "etyka-ai",
+                acoustics: "akustyka",
+                "desktop-app": "aplikacja-desktopowa",
+            },
         },
         stackTitle: "Z czym pracuję",
         stack: [
@@ -505,6 +590,15 @@ const pl: SiteText = {
             copyLabel: "Kopiuje adres e-mail",
             copyDone: "Adres e-mail skopiowany",
             cv: "Pobierz CV",
+            form: {
+                name: "Imię",
+                email: "E-mail",
+                message: "Wiadomość",
+                send: "Wyślij wiadomość",
+                sending: "Wysyłam…",
+                sent: "Dzięki, wiadomość jest już w drodze. Wkrótce się odezwę.",
+                failed: "Nie udało się wysłać. Spróbuj ponownie albo napisz na info@borysbabas.dev.",
+            },
         },
     },
     stash: {

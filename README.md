@@ -39,14 +39,21 @@ page is also cached for an hour on Vercel (`isr` in `nuxt.config.ts`). For every
 | Card | Comes from |
 |---|---|
 | Title | The README's first heading |
-| Text | The repo description, minus a leading `Name:` and a trailing `HvA school project.` |
+| Text | The repo description, minus a leading `Name:` and a trailing `HvA school project.`; Dutch and Polish come from `content/site.ts` |
 | Label | `school-project` → School, `client-website` → Client, otherwise Personal |
-| Tags | The first four other topics |
+| Tags | The first four other topics, translated in `content/site.ts` where they are words |
 | Image | The README's first markdown image, resolved to `raw.githubusercontent.com` |
 | Links | The repo, and its homepage when one is set |
 
-Cards with an image come first. The profile README and this repo are hidden. A token is optional; see
+A repo without a translation shows its English description. Cards with an image come first. The profile README and this repo are hidden. A token is optional; see
 [docs/GITHUB_TOKEN_SETUP.md](docs/GITHUB_TOKEN_SETUP.md).
+
+## Contact form
+
+The form at the bottom of the home page posts to `server/api/contact.post.ts`, which emails the message to
+info@borysbabas.dev through Resend (`RESEND_API_KEY`), with the sender's address as Reply-To. Spam is kept out
+by a hidden honeypot field and [Vercel BotID](https://vercel.com/docs/botid) (`plugins/botid.client.ts`), which
+only really checks on Vercel: locally every request counts as human.
 
 ## Stash
 

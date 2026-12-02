@@ -11,7 +11,7 @@ export const legal: Record<Locale, { privacy: LegalDoc; terms: LegalDoc }> = {
     en: {
         privacy: {
             title: "Privacy policy",
-            updated: "Last updated 18 November 2026",
+            updated: "Last updated 2 December 2026",
             intro: "This is the personal website of Borys Babas in Amsterdam. It collects as little as it can. For anything about your data, email info@borysbabas.dev.",
             sections: [
                 {
@@ -37,9 +37,16 @@ export const legal: Record<Locale, { privacy: LegalDoc; terms: LegalDoc }> = {
                     ],
                 },
                 {
+                    heading: "The contact form",
+                    paragraphs: [
+                        "When you send a message through the contact form, your name, email address and message reach my inbox by email, delivered by Resend. I use them only to answer you, and you can ask me to delete them at any time.",
+                        "To keep spam out, Vercel BotID checks in the background, from technical details of your browser, that the form is sent by a person and not a bot.",
+                    ],
+                },
+                {
                     heading: "What the site doesn't do",
                     paragraphs: [
-                        "There are no forms, accounts, newsletters, ads or tracking cookies, and no data is sold or shared for marketing.",
+                        "There are no accounts, newsletters, ads or tracking cookies, and no data is sold or shared for marketing.",
                     ],
                 },
                 {
@@ -84,7 +91,7 @@ export const legal: Record<Locale, { privacy: LegalDoc; terms: LegalDoc }> = {
     nl: {
         privacy: {
             title: "Privacybeleid",
-            updated: "Laatst bijgewerkt op 18 november 2026",
+            updated: "Laatst bijgewerkt op 2 december 2026",
             intro: "Dit is de persoonlijke website van Borys Babas in Amsterdam. De site verzamelt zo min mogelijk. Voor alles over je gegevens kun je mailen naar info@borysbabas.dev.",
             sections: [
                 {
@@ -110,9 +117,16 @@ export const legal: Record<Locale, { privacy: LegalDoc; terms: LegalDoc }> = {
                     ],
                 },
                 {
+                    heading: "Het contactformulier",
+                    paragraphs: [
+                        "Als je een bericht stuurt via het contactformulier, komen je naam, e-mailadres en bericht per e-mail in mijn inbox terecht, verstuurd via Resend. Ik gebruik ze alleen om je te antwoorden, en je kunt me altijd vragen ze te verwijderen.",
+                        "Om spam tegen te houden controleert Vercel BotID op de achtergrond, aan de hand van technische gegevens van je browser, of het formulier door een mens wordt verstuurd en niet door een bot.",
+                    ],
+                },
+                {
                     heading: "Wat de site niet doet",
                     paragraphs: [
-                        "Er zijn geen formulieren, accounts, nieuwsbrieven, advertenties of trackingcookies, en er worden geen gegevens verkocht of gedeeld voor marketing.",
+                        "Er zijn geen accounts, nieuwsbrieven, advertenties of trackingcookies, en er worden geen gegevens verkocht of gedeeld voor marketing.",
                     ],
                 },
                 {
@@ -157,7 +171,7 @@ export const legal: Record<Locale, { privacy: LegalDoc; terms: LegalDoc }> = {
     pl: {
         privacy: {
             title: "Polityka prywatności",
-            updated: "Ostatnia aktualizacja: 18 listopada 2026",
+            updated: "Ostatnia aktualizacja: 2 grudnia 2026",
             intro: "To osobista strona internetowa Borysa Babasa z Amsterdamu. Zbiera tak mało danych, jak to możliwe. We wszystkich sprawach dotyczących Twoich danych napisz na info@borysbabas.dev.",
             sections: [
                 {
@@ -183,9 +197,16 @@ export const legal: Record<Locale, { privacy: LegalDoc; terms: LegalDoc }> = {
                     ],
                 },
                 {
+                    heading: "Formularz kontaktowy",
+                    paragraphs: [
+                        "Gdy wysyłasz wiadomość przez formularz kontaktowy, Twoje imię, adres e-mail i wiadomość trafiają do mojej skrzynki pocztą e-mail, wysłane przez Resend. Używam ich tylko po to, by Ci odpowiedzieć, a w każdej chwili możesz poprosić o ich usunięcie.",
+                        "Aby zatrzymać spam, Vercel BotID sprawdza w tle, na podstawie technicznych danych Twojej przeglądarki, czy formularz wysyła człowiek, a nie bot.",
+                    ],
+                },
+                {
                     heading: "Czego strona nie robi",
                     paragraphs: [
-                        "Nie ma tu formularzy, kont, newslettera, reklam ani śledzących plików cookie, a dane nie są sprzedawane ani udostępniane w celach marketingowych.",
+                        "Nie ma tu kont, newslettera, reklam ani śledzących plików cookie, a dane nie są sprzedawane ani udostępniane w celach marketingowych.",
                     ],
                 },
                 {
