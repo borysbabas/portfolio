@@ -1,3 +1,5 @@
+import { checkBotId } from "botid/server";
+
 const TO = "info@borysbabas.dev";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -6,12 +8,17 @@ const field = (value: unknown) => (typeof value === "string" ? value.trim() : ""
 /**
  * The contact form on the home page. The message goes to my inbox as plain text, with the sender's
  * address as Reply-To, so answering it is just pressing reply.
- * shortcut: the honeypot is the only spam check; add a Vercel Firewall rate limit on this path if spam gets through.
  */
 export default defineEventHandler(async (event) => {
     const body = await readBody<{ name?: unknown; email?: unknown; message?: unknown; website?: unknown }>(event);
     // A field people never see: a bot that fills in everything gets a success and sends nothing
     if (field(body.website)) return { sent: true };
+
+    // Vercel BotID, set up in plugins/botid.client.ts. Refused rather than faked, so a person it gets
+    // wrong sees the error, with the email address to use instead. Always human in local development.
+    if ((await checkBotId()).isBot) {
+        throw createError({ statusCode: 403, statusMessage: "This looks like a bot" });
+    }
 
     const name = field(body.name).replace(/\s+/g, " ");
     const email = field(body.email);

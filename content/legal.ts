@@ -40,6 +40,7 @@ export const legal: Record<Locale, { privacy: LegalDoc; terms: LegalDoc }> = {
                     heading: "The contact form",
                     paragraphs: [
                         "When you send a message through the contact form, your name, email address and message reach my inbox by email, delivered by Resend. I use them only to answer you, and you can ask me to delete them at any time.",
+                        "To keep spam out, Vercel BotID checks in the background, from technical details of your browser, that the form is sent by a person and not a bot.",
                     ],
                 },
                 {
@@ -119,6 +120,7 @@ export const legal: Record<Locale, { privacy: LegalDoc; terms: LegalDoc }> = {
                     heading: "Het contactformulier",
                     paragraphs: [
                         "Als je een bericht stuurt via het contactformulier, komen je naam, e-mailadres en bericht per e-mail in mijn inbox terecht, verstuurd via Resend. Ik gebruik ze alleen om je te antwoorden, en je kunt me altijd vragen ze te verwijderen.",
+                        "Om spam tegen te houden controleert Vercel BotID op de achtergrond, aan de hand van technische gegevens van je browser, of het formulier door een mens wordt verstuurd en niet door een bot.",
                     ],
                 },
                 {
@@ -198,6 +200,7 @@ export const legal: Record<Locale, { privacy: LegalDoc; terms: LegalDoc }> = {
                     heading: "Formularz kontaktowy",
                     paragraphs: [
                         "Gdy wysyłasz wiadomość przez formularz kontaktowy, Twoje imię, adres e-mail i wiadomość trafiają do mojej skrzynki pocztą e-mail, wysłane przez Resend. Używam ich tylko po to, by Ci odpowiedzieć, a w każdej chwili możesz poprosić o ich usunięcie.",
+                        "Aby zatrzymać spam, Vercel BotID sprawdza w tle, na podstawie technicznych danych Twojej przeglądarki, czy formularz wysyła człowiek, a nie bot.",
                     ],
                 },
                 {

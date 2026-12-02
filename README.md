@@ -51,7 +51,9 @@ A repo without a translation shows its English description. Cards with an image 
 ## Contact form
 
 The form at the bottom of the home page posts to `server/api/contact.post.ts`, which emails the message to
-info@borysbabas.dev through Resend (`RESEND_API_KEY`), with the sender's address as Reply-To.
+info@borysbabas.dev through Resend (`RESEND_API_KEY`), with the sender's address as Reply-To. Spam is kept out
+by a hidden honeypot field and [Vercel BotID](https://vercel.com/docs/botid) (`plugins/botid.client.ts`), which
+only really checks on Vercel: locally every request counts as human.
 
 ## Stash
 
